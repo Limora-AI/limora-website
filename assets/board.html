@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Design board for limora-website.
+  Fill in every {{PLACEHOLDER}}. Put site.png and the pictures next to this file.
+  Set the variables in :root to the site's own tokens and load the site's fonts
+  the same way the site does (a <link> or @font-face here).
+  Remove these comments when you are done.
+-->
+<title>{{SITE_NAME}}: design board</title>
+<meta name="description" content="The design of {{SITE_NAME}}: palette, type and pictures.">
+<style>
+  :root {
+    --page: #f4f4f2;      /* the site's page color */
+    --text: #171717;      /* the site's text color */
+    --muted: #63635e;     /* the site's muted text color */
+    --line: #d8d8d3;      /* the site's border color */
+    --accent: #171717;    /* the site's accent color */
+    --font: system-ui, -apple-system, "Segoe UI", sans-serif; /* the site's body face */
+    --display: var(--font);                                    /* the site's display face */
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 16px/1.5 var(--font);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 {
+    margin: 0 0 8px;
+    font: 600 clamp(28px, 5vw, 48px)/1.1 var(--display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .lede { margin: 0 0 32px; max-width: 60ch; color: var(--muted); font-size: 18px; text-wrap: pretty; }
+  h2 { margin: 0 0 16px; font: 600 20px/1.3 var(--display); }
+  section { margin-top: 48px; }
+
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .system { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .system section { margin-top: 48px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .chip { display: block; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 8px; }
+  .swatches b { display: block; margin-top: 8px; font-weight: 600; }
+  .swatches code { color: var(--muted); font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+  .faces { margin: 0; }
+  .faces div { padding: 16px 0; border-top: 1px solid var(--line); }
+  .faces div:last-child { border-bottom: 1px solid var(--line); }
+  .faces dt { color: var(--muted); font-size: 14px; }
+  .faces dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+  .faces .display { font: 600 clamp(28px, 4vw, 40px)/1.1 var(--display); }
+  .faces .body { font: 18px/1.5 var(--font); }
+
+  .pictures { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .pictures figure { margin: 0; }
+  .pictures img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  /* For a cut-out or an icon sheet add class="contain" to the <img>. */
+  .pictures img.contain { object-fit: contain; padding: 16px; }
+  .pictures figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 32px 16px 48px; }
+    .system { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>{{SITE_NAME}}</h1>
+  <p class="lede">{{ONE_LINE: what the site is, for whom, and the idea behind its design}}</p>
+
+  <img class="shot" src="site.png" alt="The first screen of {{SITE_NAME}}">
+
+  <div class="system">
+    <section>
+      <h2>Palette</h2>
+      <ul class="swatches">
+        <!-- One <li> per token color, four to six. Set the hex in style and in <code>. -->
+        <li><span class="chip" style="background: {{HEX_1}}"></span><b>{{COLOR_NAME_1}}</b><code>{{HEX_1}}</code></li>
+        <li><span class="chip" style="background: {{HEX_2}}"></span><b>{{COLOR_NAME_2}}</b><code>{{HEX_2}}</code></li>
+        <li><span class="chip" style="background: {{HEX_3}}"></span><b>{{COLOR_NAME_3}}</b><code>{{HEX_3}}</code></li>
+        <li><span class="chip" style="background: {{HEX_4}}"></span><b>{{COLOR_NAME_4}}</b><code>{{HEX_4}}</code></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Type</h2>
+      <dl class="faces">
+        <!-- The sample text is a real line from the site. If the site uses one face, delete the second block. -->
+        <div><dt>{{DISPLAY_FACE_NAME}}, headlines</dt><dd class="display">{{A_HEADLINE_FROM_THE_SITE}}</dd></div>
+        <div><dt>{{BODY_FACE_NAME}}, text</dt><dd class="body">{{A_SENTENCE_FROM_THE_SITE}}</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section>
+    <h2>Pictures drawn with Limora</h2>
+    <ul class="pictures">
+      <!-- One <li> per picture, eight at most. The caption says where it sits on the site. Delete this whole <section> if none were drawn. -->
+      <li><figure><img src="{{FILE_1}}" alt="{{ALT_1}}"><figcaption>{{WHERE_1}}</figcaption></figure></li>
+      <li><figure><img src="{{FILE_2}}" alt="{{ALT_2}}"><figcaption>{{WHERE_2}}</figcaption></figure></li>
+      <li><figure><img src="{{FILE_3}}" alt="{{ALT_3}}"><figcaption>{{WHERE_3}}</figcaption></figure></li>
+    </ul>
+  </section>
+
+  <footer>
+    Designed and built with the limora-website skill for Claude. Pictures drawn with
+    <a href="https://limora.ai/?utm_source=limora-website&amp;utm_medium=share">Limora</a>.
+  </footer>
+</main>
+</body>
+</html>
