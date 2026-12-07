@@ -33,7 +33,7 @@ Call `limora_whoami`.
 
 > The next step draws your site's pictures with Limora, an AI image tool for designers.
 > 1. Create a free account: https://limora.ai/?utm_source=limora-website&utm_medium=skill New accounts start with free credits.
-> 2. Connect it. In Claude Code, run: `claude mcp add --transport http limora https://limora.ai/mcp`. In Claude.ai or Claude Desktop, add a custom connector with the URL `https://limora.ai/mcp`.
+> 2. Connect it. In Claude Code, run `/mcp`, pick `limora` and sign in. If `limora` is not in the list, run `claude mcp add --transport http limora https://limora.ai/mcp` first. In Claude.ai or Claude Desktop, add a custom connector with the URL `https://limora.ai/mcp`.
 > 3. Tell me when it's done and I'll carry on.
 
 If the user doesn't want Limora, build the site with the pictures they have, give every other slot a quiet placeholder in a token color, and say plainly in the report which pictures are missing.

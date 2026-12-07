@@ -1,0 +1,8 @@
+{
+  "name": "limora-website",
+  "description": "Designs and builds a new website from a short brief, with every picture drawn in Limora.",
+  "author": { "name": "Limora", "url": "https://limora.ai" },
+  "homepage": "https://limora.ai/?utm_source=limora-website&utm_medium=github",
+  "repository": "https://github.com/Limora-AI/limora-website",
+  "license": "MIT"
+}

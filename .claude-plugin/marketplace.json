@@ -1,0 +1,11 @@
+{
+  "name": "limora-website",
+  "owner": { "name": "Limora", "url": "https://limora.ai" },
+  "plugins": [
+    {
+      "name": "limora-website",
+      "source": "./",
+      "description": "Designs and builds a new website from a short brief, with every picture drawn in Limora."
+    }
+  ]
+}

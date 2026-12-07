@@ -15,28 +15,41 @@ Limora Website is a free Claude skill that designs and builds a new website from
 
 It builds plain HTML and CSS by default, with no build step. Inside an existing project, or when you name a framework, it works in Next.js, Astro, React, Vue, Svelte and Tailwind.
 
-Already have a site? Use [limora-redesign](https://github.com/<org>/limora-redesign). Giving an app screen its own illustrations? Use [limora-unslop](https://github.com/Logiaweb/limora-unslop).
+Already have a site? Use [limora-redesign](https://github.com/Limora-AI/limora-redesign). Giving an app screen its own illustrations? Use [limora-unslop](https://github.com/Logiaweb/limora-unslop).
 
 ## Install
 
-Paste this repo's link into Claude Code and ask Claude to install the skill. Or run:
+In Claude Code, run:
 
-```bash
-git clone https://github.com/<org>/limora-website ~/.claude/skills/limora-website
+```
+/plugin install limora-website --marketplace Limora-AI/limora-website
 ```
 
-Then **start a new session**. Skills load when a session starts.
+This installs the skill and adds the Limora connection in one step. It needs Claude Code 2.1.275 or later. On an older version, run `/plugin marketplace add Limora-AI/limora-website` and then `/plugin install limora-website@limora-website`.
 
-To update: `cd ~/.claude/skills/limora-website && git pull`
-
-Then connect Limora for the pictures:
+Then sign in to Limora for the pictures:
 
 1. Create a free account at [limora.ai](https://limora.ai/?utm_source=limora-website&utm_medium=github). The skill is free. The pictures use Limora credits, and a new account starts with free credits.
-2. Run `claude mcp add --transport http limora https://limora.ai/mcp`
+2. Run `/mcp`, pick `limora` and sign in.
+
+If the skill does not show up, start a new session.
+
+To update: `claude plugin marketplace update limora-website` and then `claude plugin update limora-website@limora-website`
+
+### Without the plugin
+
+```bash
+git clone https://github.com/Limora-AI/limora-website ~/.claude/skills/limora-website
+claude mcp add --transport http limora https://limora.ai/mcp
+```
+
+Then start a new session. To update: `cd ~/.claude/skills/limora-website && git pull`
 
 ## Use it
 
 > /limora-website for my physiotherapy practice.
+
+Installed as a plugin, the command is listed as `/limora-website:limora-website`. Without the plugin it is `/limora-website`. You can also just ask for it in your own words.
 
 The skill stops once to let you confirm the outline and pick a direction, and again before it spends credits. Without Limora it still builds the site, and tells you which pictures are missing.
 
