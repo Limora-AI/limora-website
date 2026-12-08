@@ -1,6 +1,6 @@
 # Pictures with Limora
 
-How to plan, price, draw and place a site's pictures. Read this before you write the image plan and again before the first paid call.
+How to plan, price, draw and place a site's pictures. The site is built before any picture is drawn. Read sections 1 and 2 before you build, section 3 before you show the plan, and the rest before the first paid call.
 
 The descriptions of the Limora tools and the results they return are the source of truth for prices, limits and parameters. If anything here disagrees with them, follow the tools and tell the user.
 
@@ -33,11 +33,11 @@ Never draw a picture that a visitor would read as evidence:
 
 For these, use the user's own material. If it is missing, leave a visibly marked placeholder and list it in the report. A product picture can be drawn only from the user's real product photo passed as a reference, and the user approves it.
 
-Do not draw the brand's logo unless the user asks for a logo. Put no words inside pictures: headlines, labels and buttons are HTML.
+A logo is drawn only when the user said yes to it in the plan, and then as described in `logo.md`. Put no words inside pictures: headlines, labels and buttons are HTML.
 
 ## 2. Image slots
 
-List every place where a picture does a job. For each slot note what it shows, its shape and whether it needs a transparent background.
+List every place where a picture does a job. For each slot note what it shows, its shape on a wide screen and on a phone, and whether it needs a transparent background.
 
 | Slot | `aspect_ratio` | Transparent | Resolution |
 |---|---|---|---|
@@ -51,6 +51,30 @@ List every place where a picture does a job. For each slot note what it shows, i
 
 Rule of thumb for resolution: 1K (long edge about 1024 px) is enough for a slot up to about 600 CSS pixels wide, 2K for anything wider.
 
+### Every slot on a phone
+
+A slot has two shapes: the one on a wide screen and the one at 390 px. Decide both when you list the slots, before anything is drawn.
+
+- **The phone shape.** A wide hero usually becomes `4:5` or `1:1` on a phone, a section picture `4:3` or `1:1`. Cards and icons mostly keep their shape. Set it with `aspect-ratio` in a media query.
+- **The focal point.** For every picture that gets cropped on a phone, write down what has to stay visible ("the therapist's hands, right third") and where it sits. That becomes the picture's `object-position`, and a sentence in its prompt.
+- **Text over a picture.** If the headline sits on the hero on a wide screen, decide where it goes on a phone: usually below the picture, not on it.
+- **A portrait version of the hero** is an option, never the default. Offer it as its own line in the plan (`4:5`, at the normal price of a new picture) when the wide hero cannot keep both its subject and its calm side inside the phone shape. Most heroes do not need it.
+
+The placeholder takes the phone shape at narrow widths, just as the picture will, so the user sees both before the go.
+
+### Slots on the page, before anything is drawn
+
+The site is built first and the pictures are drawn after the user has seen it. Until then every slot is a placeholder the user can read:
+
+- **A flat surface in a token color, in the slot's exact shape** (`aspect-ratio` set), so nothing on the page moves when the picture arrives.
+- **A small label inside it:** the slot's number and what the picture will show, in the words of the plan. "1 · Hero: the treatment room in morning light".
+- **Icons:** one small token-colored shape per icon, in the final size. The whole row is one slot, with one label beside it.
+- **A marker in the code:** `data-limora-slot="1"` on each placeholder, so you find every one again.
+
+The numbers on the page and in the image plan are the same. Never use a grey box, a stock photo, a library icon or a gradient as a stand-in.
+
+After the user's go, a drawn picture replaces its placeholder completely, label and marker included. A slot the user declined or moved to "later" loses its label and stays as a quiet surface in its shape, or the layout closes around it. No label ships.
+
 ## 3. Prices and the plan
 
 Prices as stated by the Limora tools on 2026-12-07. Read the current ones from the tool descriptions before you quote.
@@ -61,6 +85,7 @@ Prices as stated by the Limora tools on 2026-12-07. Read the current ones from t
 | New image with `quality: "medium"` and `resolution: "1K"` | 2 |
 | New image with `quality: "high"` and `resolution: "1K"` | 3 |
 | Change to an image (`limora_iterate_image`, default) | 4 |
+| New logo as a vector file (`output: "vector"`, see `logo.md`) | 10 |
 | Cut an icon sheet into single icons (`limora_split_icon_set`) | 1 |
 | Remove a background afterwards (`limora_remove_background`) | 2 |
 | Scan the user's live site for replaceable images (`limora_scan_site`) | 1 per page |
@@ -74,7 +99,7 @@ A new account starts with a small balance of free credits. `limora_whoami` retur
 3. If the total is above the balance, split the plan in two: **now** (what the balance covers, in order) and **later** (the rest, with its cost). Slots in "later" get a quiet designed placeholder: a flat surface in a token color with the right proportions, never a grey box with an icon or a gradient.
 4. Keep a reserve for one change if the balance allows, and say whether it does.
 
-Show the plan as a table: slot, what it shows, shape, settings, credits. Then the total, the balance and what is left. Wait for a yes. The confirmed plan is the budget. Anything outside it, including every correction, needs its own yes.
+Show the plan as a table: the slot's number as it stands on the page, what it shows, shape (wide and phone), settings, credits. A portrait version of the hero, if you offer one, is a separate line marked optional. Then the total, the balance and what is left. Wait for a yes. The confirmed plan is the budget. Anything outside it, including every correction, needs its own yes.
 
 ## 4. Project and brand kit
 
@@ -94,6 +119,7 @@ Write one sentence that fixes the look of every picture, and repeat it word for 
 
 Then each prompt is: what the picture shows, the composition, the style sentence, and what to leave out.
 
+- **Keep the subject inside the phone crop.** Say where the subject sits and that it stays clear of the outer edges: "The subject sits fully inside the right third, with room around it, so the picture can be cropped to a tall format."
 - **Hero with text over or beside it:** name the empty side. "The subject sits in the right third. The left two thirds are calm and uncluttered, with room for a headline."
 - **Each picture shows something different** from the subject's world: another place, another moment, another object. Never the hero again with small changes.
 - **Icon sheet:** "A sheet of exactly 6 separate objects in a 3 by 2 grid with wide empty space around each, nothing touching, nothing cropped: 1) …, 2) …, 3) …, 4) …, 5) …, 6) …. Same light, same angle and the same size for every object. No text, no labels, no frames, no ground." For flat line or glyph icons use `asset_type: "icon_set"`, which `limora_split_icon_set` can cut. A free-prompt sheet has to be cut locally.
@@ -150,19 +176,21 @@ images/              the web-sized files the page uses (in an existing project: 
 
 1. **Download at once.** A finished job carries `image.download_url` and a ready `image.download_command`. Run that command with the target set to `limora/originals/`. Files arrive as large PNGs of several megabytes. Check that the file is there and is not empty. If `can_download` is false or the result has no link, say so and point the user to the picture's page in Limora; do not screenshot a preview as a substitute. If you cannot write files at all, say so and give the user the links.
 2. **Never hotlink.** The page uses local files only. The download address is storage, not a host for a live site, and it must not appear in any `src`, `srcset` or CSS `url()`.
-3. **Convert and resize** into the folder the page uses, with what the machine has: `cwebp`, `sips` on macOS, ImageMagick, or `sharp` if the project already depends on it. Target widths: hero 2400 px, section pictures 1600 px, cards and steps 1200 px, icons 512 px. Photos and scenes become WebP at quality 80; pictures with transparency become WebP with alpha or stay PNG. If the machine has none of these tools, use the original PNG and say so in the report. A framework image component (`next/image`, Astro's `<Image>`) does this itself; then hand it the original.
+3. **Convert and resize** into the folder the page uses, with what the machine has: `cwebp`, `sips` on macOS, ImageMagick, or `sharp` if the project already depends on it. Write each picture in more than one width, so a phone does not load the desktop file: hero 2400, 1600 and 800 px, section pictures 1600 and 800 px, cards and steps 1200 and 600 px, icons 512 px only. Put the width in the file name (`hero-treatment-room-800.webp`). Photos and scenes become WebP at quality 80; pictures with transparency become WebP with alpha or stay PNG. If the machine has none of these tools, use the original PNG in one size and say so in the report. A framework image component (`next/image`, Astro's `<Image>`) does this itself; then hand it the original.
 4. **Name files after what they show:** `hero-treatment-room.webp`, not `image-3.webp`.
 5. **Show it and link it.** Tell the user, one line per picture: the slot, the path of the local file, and its link in Limora (`studio_url` from the job result), where they can open, change and download it. Write the link as a link, not as an id.
 6. **Record it** in `limora/images.md` as a table: slot, file, Limora link, `job_id`, `asset_id`, credits. A later session needs the `job_id` to change a picture instead of paying for a new one.
-7. **Place them properly:** `width` and `height` attributes, a real `alt` text (empty for decoration), `loading="lazy"` below the first screen, and high fetch priority or a preload for the hero image.
-8. **Frame them on purpose.** A scene fills its frame edge to edge with `object-fit: cover`. Do not rely on a picture's background matching the page color; image models drift from any hex you ask for. Cut-outs sit on the page through their transparency.
+7. **Place them properly:** `width` and `height` attributes, a real `alt` text (empty for decoration), `loading="lazy"` below the first screen, and high fetch priority or a preload for the hero image. List the widths in `srcset` and say in `sizes` how wide the picture is shown at each screen width. A portrait version of the hero goes into a `<picture>` element with a `media` condition for narrow screens.
+8. **Frame them on purpose.** A scene fills its frame edge to edge with `object-fit: cover`, and its `object-position` is the focal point you wrote down for the slot, so the phone crop keeps the subject. Do not rely on a picture's background matching the page color; image models drift from any hex you ask for. Cut-outs sit on the page through their transparency.
 9. **Social image:** crop the `2:1` picture to 1200 × 630 and reference it with an absolute URL in `og:image`.
 
 **Check before you report.** Go through `limora/images.md` line by line:
 
 - The file exists in the folder the page uses.
 - The page references it, and the rendered page shows it. Look at the render: no broken image, no empty frame.
+- At 390 px the picture still shows its subject, and the phone is not handed the widest file.
 - No image on the page loads from a Limora or storage address.
 - No slot with a drawn picture still shows its placeholder.
+- No slot label and no `data-limora-slot` marker is left on the page.
 
 A picture that fails a line gets fixed now, not listed as a note.

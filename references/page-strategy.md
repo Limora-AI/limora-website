@@ -111,7 +111,7 @@ Write the real copy before designing. The copy is the content the design is buil
 
 ## 8. What to show before building
 
-Show the user this, briefly, and wait for their answer together with the direction and the image plan:
+Show the user this, briefly, and wait for their answer together with the directions. The image plan comes later, on the built site:
 
 1. The kind of site and why.
 2. The outline: sections in order, one line each.
