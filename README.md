@@ -9,9 +9,9 @@ Limora Website is a free Claude skill that designs and builds a new website from
 1. **Takes the brief:** the offer, the audience, the one action, and the real material you have. It asks for what is missing in one go and never invents proof, prices or testimonials.
 2. **Decides what the site says:** the kind of site, the sections in order, and the copy of the first screen.
 3. **Stops and asks.** You confirm the outline, pick one of three directions (color, type, layout, picture style), and approve the image plan with its cost in credits.
-4. **Draws the pictures with Limora:** hero, section pictures, icons, social image. The first two are shown for approval before the rest.
-5. **Builds the site** section by section, responsive and accessible, with states, meta tags and a 404 page.
-6. **Hands you a design board:** the site, its palette, its type and its pictures on one page that you can open, host or post.
+4. **Draws the pictures with Limora:** hero, section pictures, icons, social image. The first two are shown for approval before the rest. Each picture is saved into your project folder and listed with its link in Limora.
+5. **Builds the site** section by section with the pictures in place, responsive and accessible, with states, meta tags and a 404 page.
+6. **Offers a design board:** a screenshot of the site, the pictures made with Limora, the colors and the typefaces on one page that you can open, host or post.
 
 It builds plain HTML and CSS by default, with no build step. Inside an existing project, or when you name a framework, it works in Next.js, Astro, React, Vue, Svelte and Tailwind.
 

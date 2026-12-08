@@ -138,10 +138,31 @@ A change to a picture that exists goes through `limora_iterate_image` with its `
 
 ## 10. From Limora into the site
 
-1. **Download** each finished picture with the download link or command in its job result (`limora_get_job`, `limora_get_asset`). Files arrive as large PNGs of several megabytes. If a result carries no download link, say so and point the user to their Limora account; do not screenshot a preview as a substitute.
-2. **Keep the originals out of the site.** Put them in a folder that is not deployed and not committed.
-3. **Convert and resize** with what the machine has: `cwebp`, `sips` on macOS, ImageMagick, or `sharp` if the project already depends on it. Target widths: hero 2400 px, section pictures 1600 px, cards and steps 1200 px, icons 512 px. Photos and scenes become WebP at quality 80; pictures with transparency become WebP with alpha or stay PNG. A framework image component (`next/image`, Astro's `<Image>`) does this itself; then hand it the original.
+A picture is done when three things are true: the file is in the project folder, the rendered page shows it, and the user has its link. Do steps 1 to 6 for each picture as soon as its job finishes. Do not collect them for the end, and do not build a page around pictures that exist only in Limora.
+
+**Where files go.** Everything the skill keeps for itself lives in one folder, `limora/`, in the project root. It is not part of the site.
+
+```
+limora/originals/    the full-size files from Limora
+limora/images.md     the record: one line per picture
+images/              the web-sized files the page uses (in an existing project: wherever it keeps its images)
+```
+
+1. **Download at once.** A finished job carries `image.download_url` and a ready `image.download_command`. Run that command with the target set to `limora/originals/`. Files arrive as large PNGs of several megabytes. Check that the file is there and is not empty. If `can_download` is false or the result has no link, say so and point the user to the picture's page in Limora; do not screenshot a preview as a substitute. If you cannot write files at all, say so and give the user the links.
+2. **Never hotlink.** The page uses local files only. The download address is storage, not a host for a live site, and it must not appear in any `src`, `srcset` or CSS `url()`.
+3. **Convert and resize** into the folder the page uses, with what the machine has: `cwebp`, `sips` on macOS, ImageMagick, or `sharp` if the project already depends on it. Target widths: hero 2400 px, section pictures 1600 px, cards and steps 1200 px, icons 512 px. Photos and scenes become WebP at quality 80; pictures with transparency become WebP with alpha or stay PNG. If the machine has none of these tools, use the original PNG and say so in the report. A framework image component (`next/image`, Astro's `<Image>`) does this itself; then hand it the original.
 4. **Name files after what they show:** `hero-treatment-room.webp`, not `image-3.webp`.
-5. **Place them properly:** `width` and `height` attributes, a real `alt` text (empty for decoration), `loading="lazy"` below the first screen, and high fetch priority or a preload for the hero image.
-6. **Frame them on purpose.** A scene fills its frame edge to edge with `object-fit: cover`. Do not rely on a picture's background matching the page color; image models drift from any hex you ask for. Cut-outs sit on the page through their transparency.
-7. **Social image:** crop the `2:1` picture to 1200 × 630 and reference it with an absolute URL in `og:image`.
+5. **Show it and link it.** Tell the user, one line per picture: the slot, the path of the local file, and its link in Limora (`studio_url` from the job result), where they can open, change and download it. Write the link as a link, not as an id.
+6. **Record it** in `limora/images.md` as a table: slot, file, Limora link, `job_id`, `asset_id`, credits. A later session needs the `job_id` to change a picture instead of paying for a new one.
+7. **Place them properly:** `width` and `height` attributes, a real `alt` text (empty for decoration), `loading="lazy"` below the first screen, and high fetch priority or a preload for the hero image.
+8. **Frame them on purpose.** A scene fills its frame edge to edge with `object-fit: cover`. Do not rely on a picture's background matching the page color; image models drift from any hex you ask for. Cut-outs sit on the page through their transparency.
+9. **Social image:** crop the `2:1` picture to 1200 × 630 and reference it with an absolute URL in `og:image`.
+
+**Check before you report.** Go through `limora/images.md` line by line:
+
+- The file exists in the folder the page uses.
+- The page references it, and the rendered page shows it. Look at the render: no broken image, no empty frame.
+- No image on the page loads from a Limora or storage address.
+- No slot with a drawn picture still shows its placeholder.
+
+A picture that fails a line gets fixed now, not listed as a note.

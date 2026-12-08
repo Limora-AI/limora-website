@@ -22,7 +22,7 @@ Read each one at the step that names it, not before.
 - `references/page-strategy.md`: the brief, the kind of site, the sections, the copy. Step 1 and step 2.
 - `references/design-craft.md`: how to reach a direction and build it well. Step 3 and step 5.
 - `references/limora-images.md`: slots, prices, prompts, calls and file handling. Step 3 and step 4.
-- `assets/board.html`: the design board. Step 7.
+- `assets/board.html`: the optional design board. Step 7.
 
 ## Before you start: check Limora
 
@@ -47,7 +47,7 @@ Look at what is already there: the user's request, files in the folder (a logo, 
 Settle the technical ground now:
 
 - **Inside an existing project:** use its framework, styling and conventions.
-- **An empty folder, no preference:** build static files, `index.html` and one stylesheet, with no build step. It opens anywhere and hosts anywhere.
+- **An empty folder, no preference:** build a static site: `index.html`, one stylesheet and an `images/` folder, with no build step. It opens with a double click and hosts anywhere. This is the default, and it is what the user gets unless they ask for something else.
 - **The user names a framework:** use it, and look up its current documentation for setup and for its image and font handling before you write code.
 
 ## 2. Decide what the site says
@@ -85,10 +85,9 @@ Read the rest of `references/limora-images.md` and follow it. In short:
 - Draw the hero and one more picture, show them, and get the look approved before drawing the rest.
 - Set `aspect_ratio` on every call and `new_image: true` on every picture after the first.
 - Every change to a picture goes through `limora_iterate_image` with its `job_id`, after a yes.
-- Keep the list of slot, `job_id`, `asset_id` and credits.
-- Download, convert and name the files, and keep the originals out of the deployed site.
+- As soon as a picture finishes: download it into the project, convert it, tell the user where the file is and give them its link in Limora, and add it to `limora/images.md`. Section 10 has the steps. Do this picture by picture, never all at the end.
 
-You can build the page's structure while images render. Do not wait idly.
+You can build the page's structure while images render. Do not wait idly. The page is not finished until every drawn picture is in it.
 
 ## 5. Build section by section
 
@@ -97,7 +96,7 @@ Build to `references/design-craft.md`.
 1. **Tokens first.** Write color, type, spacing and radius once, as CSS custom properties or in the framework's theme. Everything after this uses tokens only.
 2. **The frame:** document head, fonts, the base styles, header and footer.
 3. **The first screen.** Render it, look at it at 1440 px and at 390 px, and get it right before going on. It sets the standard for everything below.
-4. **One section at a time,** in page order, each with its real copy and its picture in place. Look at the rendered page after each section. Never regenerate the whole page to change one part.
+4. **One section at a time,** in page order, each with its real copy and its picture in place, loaded from the local file. A slot whose picture has been drawn never keeps its placeholder. Look at the rendered page after each section. Never regenerate the whole page to change one part.
 5. **States and the small things:** hover, pressed and focus states, the mobile navigation, form validation, the 404 page, meta tags, favicon and social image, as listed in `design-craft.md` sections 8 and 9.
 6. **The one moment of motion,** if the direction has one, last.
 
@@ -109,24 +108,26 @@ Leave git alone: no commits, branches or pushes unless asked.
 
 ## 6. Check and report
 
-Look at the finished page the way a visitor will, at 1440 px and at 390 px. Go through the quality floor in `design-craft.md` section 9 line by line. Then do the restraint pass from section 11 and take one thing away. Three check rounds at most. Save a full-page screenshot at 1440 px as `site.png` outside the deployed files.
+Look at the finished page the way a visitor will, at 1440 px and at 390 px. Go through the quality floor in `design-craft.md` section 9 line by line. Then do the restraint pass from section 11 and take one thing away. Then run the check at the end of `limora-images.md` section 10: every drawn picture is in the project folder and visible on the rendered page, from a local file. Three check rounds at most. Save a full-page screenshot at 1440 px as `limora/site.png`.
 
 Then report, briefly:
 
 - The offer, audience and action the site is built around, and the chosen direction, in three lines.
-- Every picture drawn: slot, file, credits. The total spent, the balance left, a link to the Limora project.
+- Every picture drawn, as a table: slot, local file, link to the picture in Limora, credits. Then the total spent, the balance left and a link to the Limora project.
 - Every assumption you made and every placeholder that needs the user's material or decision.
-- How to open the site locally and what it needs to go live.
+- How to open the site locally and what it needs to go live. Say that `limora/` and the board folder are working files and not part of the site.
 - Pictures from the "later" list with their cost, if the user wants to continue.
 
-## 7. Make the design board
+## 7. Offer the design board
 
-The last step produces something the user can post. It costs no credits. Build it unless the user says no.
+The last step produces something the user can post: one page with the site's screenshot, the pictures made with Limora, the brand colors and the typefaces. It costs no credits and it is optional.
 
-1. Make a folder `limora-website-board/` outside the deployed files. Copy `assets/board.html` from this skill into it as `index.html`.
+End the report with one line that offers it, and build it when the user says yes. Build it without asking if they asked for it at the start or said "just do it".
+
+1. Make a folder `limora-website-board/` in the project root. Copy `assets/board.html` from this skill into it as `index.html`.
 2. Put `site.png` beside it, cropped from the top to at most about 1.6 times its width. Copy the web-sized versions of the Limora pictures into the folder, eight at most.
 3. Fill in the template. Every `{{…}}` is a placeholder and the comments say what goes where: the site's name, one line on what it is, the palette with names and hex values, the typefaces, and the pictures. Set the color and font variables at the top to the site's tokens, and load the site's fonts the same way the site does.
 4. Open it and check it at 390 px.
-5. Hand it over: if you can publish Claude artifacts, publish it with its images and give the user the link, and tell them it stays private until they share it. Otherwise give them the folder to open or host as a static page.
+5. Hand it over. If you can publish Claude artifacts, publish it and give the user the link, and tell them it stays private until they share it. If the artifact has to be one HTML file, it cannot load files beside it: embed the screenshot and the pictures as data URIs, from copies at most 1200 px wide, and keep the file under about 3 MB. Otherwise give them the folder to open or host as a static page.
 
-The user decides whether to post it. The board names this skill and Limora once, in its footer.
+The user decides whether to post it. The board names Limora in the heading above the pictures and, with this skill, in its footer.
