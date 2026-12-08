@@ -23,9 +23,10 @@ Read each one at the step that names it, not before.
 
 - `references/page-strategy.md`: the brief, the kind of site, the sections, the copy. Step 1 and step 2.
 - `references/design-craft.md`: how to reach a direction and build it well. Step 3 and step 4.
-- `references/limora-images.md`: slots, prices, prompts, calls and file handling. Steps 4, 5 and 6.
+- `references/limora-images.md`: which kind of picture, slots, prices, the drawing style, calls and file handling. Sections 1 and 5 at step 3, the rest at steps 4, 5 and 6.
 - `references/logo.md`: offering, briefing, drawing and placing a logo. Only when a logo is on the table: steps 5 and 6.
 - `assets/board.html`: the optional design board. Step 8.
+- `scripts/`: plain Node helpers with nothing to install. `sample-color.mjs` measures a picture's edge color, `split-sheet.mjs` cuts a sheet of objects into single files. Step 6.
 
 ## Before you start: check Limora
 
@@ -71,10 +72,14 @@ Three directions that differ in mood and structure, not only in color, each grou
 - **Color:** four to six named hex values.
 - **Type:** the faces and their roles.
 - **Layout:** one sentence and a small ASCII wireframe of the first screen.
-- **Pictures:** the style sentence, and what the hero shows.
+- **Pictures:** which kind (scenes, or objects and icons beside the photos that stay, as `limora-images.md` section 1 decides), and what the largest one shows.
+- **Drawing:** line, shapes, shading and number of colors in one line, and the real reference it is taken from (`limora-images.md` section 5).
+- **Signature:** one small recurring detail that belongs to this subject alone.
 - **Why this site:** one line that would not be true of a competitor.
 
 Before you show them, run the review from `design-craft.md` section 4 and replace whatever came out generic. Say which one you recommend and why.
+
+If a design reference tool is connected (Refero, Mobbin or similar), say so and use it for the directions. If none is, carry on; do not ask the user to install one.
 
 Show everything from `page-strategy.md` section 8 together with the directions, and ask the user to confirm the outline and pick a direction, with the question tool if you have one. This stop costs nothing and nothing is drawn yet. If the user said "just do it" at the start, choose the direction you recommend and say what you chose.
 
@@ -114,7 +119,7 @@ If the user said "just do it" at the start, keep the plan inside the balance, sa
 Read the rest of `references/limora-images.md` and follow it. In short:
 
 - Settle the project first and pass `project_id` on every call. Set the brand kit to the site's tokens, asking first if the project already existed.
-- Draw the hero and one more picture, put them into the page, show them, and get the look approved before drawing the rest.
+- Draw the two pictures that define the family first (the sheet of objects or icons if there is one, and the hero or largest picture), put them into the page, and check them as section 8 says: against the reference, against the default looks, and beside their neighbours on the page. Get the look approved before drawing the rest.
 - Set `aspect_ratio` on every call and `new_image: true` on every picture after the first.
 - As soon as a picture finishes: download it into the project, convert it, replace its placeholder on the page, tell the user where the file is and give them its link in Limora, and add it to `limora/images.md`. Section 10 has the steps. Do this picture by picture, never all at the end.
 - Every change to a picture goes through `limora_iterate_image` with its `job_id`, after a yes.

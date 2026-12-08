@@ -98,6 +98,7 @@ Things that sink a page: a vague headline, several equal buttons, a long list of
 Write the real copy before designing. The copy is the content the design is built around, and its length decides the layout.
 
 - Follow the copy rules in `design-craft.md` section 7.
+- Text the user handed over (a document, an old site, a flyer) is theirs. Arrange it as that section describes under "Text that already exists": one topic per section, facts out of the prose, each fact once per place. Ask before you shorten or reword it.
 - The headline is a plain statement someone could repeat to a friend. Try three versions that differ in angle (the outcome, the audience, the difference from the alternative) and pick the most specific.
 - Write in the site's language, in the voice the audience uses.
 - Every factual claim is either from the user or marked as a placeholder.

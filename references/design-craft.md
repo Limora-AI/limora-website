@@ -108,6 +108,28 @@ Words are design material. They exist to make the page easier to understand and 
 - Errors say what happened and what to do next, without apology or mood. An empty state invites the first action.
 - No placeholder Latin. Write real draft copy in the product's voice and mark what the user must confirm.
 
+### Text that already exists
+
+Text that the user wrote, or that stands on the site being redesigned, has three levels of care. The user picks one; without an answer it is the second.
+
+1. **Keep:** every word stays where it is. Only its type and spacing change.
+2. **Rearrange:** every word stays, its place may change. This is layout, not rewriting.
+3. **Shorten:** rearrange, then cut.
+
+**Rearranging.** Read the text as a list of statements and note the topic of each. Then:
+
+- **One topic per block.** A paragraph that covers several topics becomes several blocks, cut at sentence borders. A block that is long enough to carry a section gets one.
+- **Text goes to its picture or label.** A tile, photo or heading that names a topic with no text of its own gets the sentences that belong to it.
+- **Facts leave the prose.** Opening hours, address, phone, prices and dates become structured elements (a list, a table, a line with a link) at the place where a visitor looks for them.
+- **Each fact once per place.** The same number twice on one screen is a finding. Remove the repeat; a repeat far away (the footer) may stay.
+- **One sentence may lead.** The sentence that says what this is can stand larger above the rest, in its own words.
+- **A new section may need a heading.** Take it from the words on the page (a label, a phrase from the text). If you have to write one, keep it to a few plain words and list it in the report as new.
+- Sentences are never reworded, merged or reordered inside a topic, and legal lines stay whole.
+
+**Shortening.** Cut repetition, greetings that say nothing, and sentences that restate the one before. Never cut a fact, a name, a legal line or the thing that makes this business different. Build the page with the cuts in place, and show each cut passage beside its original at the stop before the pictures. A cut the user declines goes back in word for word.
+
+**The text map.** Keep `limora/copy.md`: one line per passage of the original, in its old order, with where it went (section), and whether it is unchanged, moved, shortened or removed as a repeat. Nothing may be missing from it. It is shown at the stop before the pictures and goes into the report.
+
 ## 8. States
 
 Every interactive element ships complete:
